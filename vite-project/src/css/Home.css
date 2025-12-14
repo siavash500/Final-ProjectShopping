@@ -1,0 +1,25 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.box.image{
+    width: 1280px;
+}
+.box-image img {
+  max-width: 100%;
+  border-radius: 5px;
+}
+.box-image{
+  width: 100%;              /* کل عرض صفحه */
+  max-height: 560px;        /* حداکثر ارتفاع */
+  overflow: hidden;         /* اگر تصویر بزرگ‌تر بود، بریده بشه */
+}
+
+.box-image img {
+  width: 100%;              /* تصویر کل عرض رو بگیره */
+  height: auto;             /* نسبت تصویر حفظ بشه */
+  object-fit: cover;        /* تصویر رو متناسب و پرکننده نشون بده */
+  border-radius: 8px;       /* گوشه‌های گرد برای زیبایی */
+}
