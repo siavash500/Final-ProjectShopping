@@ -3,7 +3,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 30px;
-  padding: 20px;
+  padding: 20px ;
   direction: rtl;
 }
 
@@ -86,7 +86,7 @@
 }
 
 .product-info {
-  padding: 20px;
+  padding: 20px ;
   text-align: right;
 }
 

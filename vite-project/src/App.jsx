@@ -7,6 +7,7 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import Products from './pages/Products'
 import Dashboard from './pages/Dashboard'
+import ProducDetails from './pages/ProductDetails'
 import "./css/App.css";
 export default function App () {
   return (
@@ -20,6 +21,7 @@ export default function App () {
             <Route path="/contact" element={<Contact/>}/>
             <Route path="/products" element={<Products/>}/>
             <Route path="/dashboard" element={<Dashboard/>}/>
+            <Route path="/product/:id" element={<ProducDetails/>}/>
 
 
           </Routes>

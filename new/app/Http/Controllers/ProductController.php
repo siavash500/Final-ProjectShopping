@@ -43,6 +43,7 @@ public function index()
 {
     // همه محصولات
     $products = Product::all();
+    
 
     // اگر چیزی وجود دارد، مسیر عکس را کامل کن
     $products = $products->map(function ($product) {
@@ -58,6 +59,23 @@ public function index()
     return response()->json($products);
 }
 
+public function show($id)
+{
+    // پیدا کردن محصول با id
+    $product = Product::find($id);
+
+    // اگر محصول وجود نداشت
+    if (!$product) {
+        return response()->json(null, 404);
+    }
+
+    // کامل کردن مسیر تصویر
+    if ($product->image) {
+        $product->image = asset('storage/' . $product->image);
+    }
+
+    return response()->json($product);
+}
 
 
    
