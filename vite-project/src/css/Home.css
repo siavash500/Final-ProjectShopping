@@ -1,25 +1,153 @@
-.container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.box.image{
-    width: 1280px;
-}
-.box-image img {
+/* RESET */
+img {
   max-width: 100%;
-  border-radius: 5px;
-}
-.box-image{
-  width: 100%;              /* کل عرض صفحه */
-  max-height: 560px;        /* حداکثر ارتفاع */
-  overflow: hidden;         /* اگر تصویر بزرگ‌تر بود، بریده بشه */
+  height: auto;
+  display: block;
 }
 
-.box-image img {
-  width: 100%;              /* تصویر کل عرض رو بگیره */
-  height: auto;             /* نسبت تصویر حفظ بشه */
-  object-fit: cover;        /* تصویر رو متناسب و پرکننده نشون بده */
-  border-radius: 8px;       /* گوشه‌های گرد برای زیبایی */
+/* PAGE */
+.home {
+  width: 100%;
+}
+
+/* HERO */
+.hero {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 60px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* HERO TEXT */
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.hero-text p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #555;
+  margin-bottom: 24px;
+}
+
+.hero-btn {
+  padding: 12px 32px;
+  font-size: 16px;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* HERO IMAGE */
+.hero-image {
+  flex: 1;
+  max-width: 670px;
+  height: 670px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+.hero-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* PRODUCTS */
+.products-section {
+  max-width: 1280px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+/* PRODUCT DETAILS */
+.product-details {
+  max-width: 1280px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+.product-card {
+  display: flex;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.product-image {
+  max-width: 400px;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.price {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.price .old {
+  text-decoration: line-through;
+  color: #888;
+  margin-right: 10px;
+}
+
+.price .new {
+  font-weight: bold;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.actions button {
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.buy {
+  background: black;
+  color: white;
+}
+
+.fav {
+  background: #eee;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-image {
+    height: auto;
+  }
+
+  .hero-text h1 {
+    font-size: 36px;
+  }
+
+  .product-card {
+    flex-direction: column;
+  }
 }

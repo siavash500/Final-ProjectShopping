@@ -1,60 +1,69 @@
 /* src/components/Navbar.css */
 
 .navbar {
-  background: #fcf8f867;
-  height: 80px;              /* ارتفاع ثابت */
-  color: #000000;               /* رنگ متن */
-  display: flex;             /* چیدمان افقی */
-  justify-content: space-between; /* فاصله بین لوگو و لینک‌ها */
+  background: #fff9f1; /* پس‌زمینه روشن‌تر */
+  height: 80px;
+  color: #000;
+  display: flex;
+  justify-content: space-between;
   flex-direction: column;
-  padding: 0 20px;           /* فاصله داخلی */
+  padding: 0 20px;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    margin-bottom: 20px;
+  margin-top: 30px;
+  z-index: 10000;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* افزودن سایه نرم به navbar */
 }
- a{
-    transition: all 0.3s ease;
 
- }
+a {
+  transition: all 0.3s ease;
+}
 
 .box-top {
-  
   display: flex;
   align-content: center;
   justify-content: space-between;
   align-items: flex-end;
-
 }
+
 .logo {
   font-size: 1.5rem;
   font-weight: bold;
-    padding-top: 10px;
-    text-align: center;
-    
-
+  text-align: center;
+  color: #ff5a1e;
+  font-size: 30px;
+  margin-right: 30px;
 }
-.other ul{
-    display: flex;
-    flex-direction: row-reverse;
+
+.other {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.other ul {
+  display: flex;
+  flex-direction: row;
+  justify-content: end;
 }
 
 .nav-links {
   list-style: none;
   display: flex;
   margin-right: 0px;
-   gap: 30px;
+  gap: 30px;
   margin-top: 10;
   padding: 0;
 }
+
 
 .nav-links a {
   color: #000000;
   text-decoration: none;
   font-weight: 500;
-  border: 0.01px solid rgba(166, 165, 165, 0.316);
+  
   padding: 7px 6px;
   border-radius: 7px;
   transition: 0.5s;
-  
 }
 
 .nav-links a:hover {
@@ -62,16 +71,97 @@
   color: rgb(255, 255, 255);
 }
 
-
-.menu a img{
-    width: 25px;
-    height: 25px;
-
-
+.menu a img {
+  width: 25px;
+  height: 25px;
 }
-.shop a img{
-    width: 25px;
-    height: 25px;
 
-
+.shop a img {
+  width: 25px;
+  height: 25px;
 }
+
+.shop {
+  display: flex;
+  flex-direction: row;
+  gap: 15px; /* فاصله بیشتر بین دکمه‌ها */
+  align-items: center; /* مرکز چین کردن دکمه‌ها */
+}
+
+/* دکمه‌های شاپ */
+.shop button {
+  padding: 9px;
+  width: 120px;
+  height: 45px;
+  border-radius: 7px; /* شعاع بزرگتر برای دکمه‌ها */
+  border: none;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  text-transform: uppercase; /* حروف بزرگ برای دکمه‌ها */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15); /* سایه نرم */
+  background: #7a7a7a; /* رنگ نارنجی */
+}
+.shop .sign{
+  background: #ff5a1e;
+  margin-right: 20px;
+}
+.shop .sign:hover {
+  background: #ff4500; /* رنگ دکمه‌ها موقع hover */
+  transform: scale(1.05); /* بزرگ شدن دکمه هنگام hover */
+}
+.shop .login:hover{
+    background: #5d5d5d; /* رنگ نارنجی */
+  transform: scale(1.05);
+}
+
+.shop button:active {
+  transform: scale(1); /* حالت فشردن */
+}
+
+.shop button:focus {
+  outline: none;
+  box-shadow: 0 0 10px rgba(255, 165, 0, 0.6); /* سایه برجسته زمانی که دکمه انتخاب میشه */
+}
+
+
+
+/* طراحی ریسپانسیو برای سایز موبایل */
+@media (max-width: 768px) {
+  .box-top {
+    flex-direction: column; /* چینش عمودی برای موبایل */
+    align-items: center; /* مرکز چین کردن تمام قسمت‌ها */
+    gap: 20px;
+  }
+
+  .nav-links {
+    flex-direction: column; /* چینش عمودی لینک‌ها */
+    gap: 15px;
+    margin-top: 20px;
+  }
+
+  .shop {
+    flex-direction: column; /* چینش عمودی دکمه‌ها */
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 25px; /* تغییر اندازه لوگو برای موبایل */
+    margin-right: 0;
+  }
+}
+
+/* طراحی ریسپانسیو برای تبلت‌ها */
+@media (max-width: 1024px) {
+  .nav-links {
+    gap: 20px;
+  }
+
+  .shop button {
+    width: 100px; /* دکمه‌ها کمی کوچکتر بشن */
+  }
+}
+

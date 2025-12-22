@@ -2,9 +2,7 @@
     padding: 10px 10px;
     display: flex;
     flex-direction: column;
-    
     gap: 10px;
-    
 }   
 
 h1{
@@ -12,7 +10,6 @@ h1{
 }
 h2{
     margin-left: 90px;
-
 }
 
 .Product-cart-continer{
@@ -39,8 +36,7 @@ h2{
 }
 
 .Product-image-continer{
-    max-height: 250px;
-    
+    max-height: 230px;
     max-width: 1000px;
 }
 
@@ -79,14 +75,11 @@ h2{
     color: blue;
     font-size: 22px;
     align-items: center;
-    
-    
 }
 
 .pprice p s {
     color: red;
     font-size: medium;
-
 }
 
 .buy{
