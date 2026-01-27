@@ -1,5 +1,7 @@
-.main{
-    padding-top:0px;
+*{
+    box-sizing: border-box;
+    padding: 0px 0px;
+    margin: 0px 0px;
 }
 .continer{
     margin: 0 0 ;
