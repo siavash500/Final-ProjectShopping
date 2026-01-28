@@ -9,7 +9,7 @@ export default function Home() {
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    fetch("http://localhost:8000/api/products/7")
+    fetch("http://localhost:8000/api/products/1")
       .then(res => {
         if (!res.ok) throw new Error("Product not found");
         return res.json();

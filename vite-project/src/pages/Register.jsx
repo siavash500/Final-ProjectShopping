@@ -1,7 +1,7 @@
 import React from 'react';
 import {useNavigate} from "react-router-dom";
 import { useState } from 'react';
-
+import "../css/login/register.css";
 
 
 export default function Register() {
@@ -38,7 +38,7 @@ export default function Register() {
         }
     }
   return (
-    <>
+    <div className='asli'>
       <div className='continer' >
           <form  onSubmit={handleSubmit}>
 
@@ -70,6 +70,6 @@ export default function Register() {
 
           </form>
       </div>
-    </>
+    </div>
   )
 }
