@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\OrderItemController;
 use Illuminate\Support\Facades\Auth;
 
 /*
@@ -35,3 +36,7 @@ Route::get('/products/{id}', [ProductController::class, 'show']);
 // Route::post('/register',[AuthController::class,'register']);
 Route::post('/register',[AuthController::class,'register']);
 Route::post('/login',[AuthController::class,'login']);
+
+
+Route::post('/buy',[OrderItemController::class,'store']);
+Route::post('/buy',[OrderItemController::class,'index']);
