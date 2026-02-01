@@ -9,15 +9,20 @@ export default function Dashboard() {
   const handleFavoriteClick = () => navigate("/favoritelist")
 
   return (
-    <div className='continer' >
-      <div className='menudashboard'>
-
-        <ul>
-          <li><button onClick={handleBuyClick} >Buy</button></li>
-          <li><button onClick={handleFavoriteClick} >Favorite</button></li>
-        </ul>        
-      
+    <>
+      <div className='continer12' > 
+         <div className='menudashboard'>
+        <div className='main-content' >
+          <ul>
+            <li><button className='btn'>BuyList</button></li>
+            <li><butotn className='btn'>Favorite</butotn></li>
+          </ul>     
+        </div>
       </div>
+        <div className='right'>
+          wasdwd
+        </div>
     </div>
+    </>
   )
 }

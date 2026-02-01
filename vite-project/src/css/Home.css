@@ -26,6 +26,9 @@ img {
 .hero-text {
   flex: 1;
 }
+.hero-text h1{
+  color:#000;
+}
 
 .hero-text h1 {
   font-size: 48px;

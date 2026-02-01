@@ -5,11 +5,17 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Order_Item extends Model
+class OrderItem extends Model
 {
     use HasFactory;
+    
 
-    protected $fillable = ['order_id','product_id','quantity','price'];
+
+
+
+
+
+protected $fillable = ['order_id','product_id','quantity','price'];
 
     // روابط
     public function order() {
@@ -19,4 +25,8 @@ class Order_Item extends Model
     public function product() {
         return $this->belongsTo(Product::class);
     }
+
+
+
+
 }

@@ -37,18 +37,20 @@ export default function Navbar() {
 
         
         <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
-  <div className="menuhumberger23" onClick={() => setMenuOpen(!menuOpen)}>
-    <div className={`box ${menuOpen ? 'open' : ''}`}></div>
-    <div className={`box ${menuOpen ? 'open' : ''}`}></div>
-    <div className={`box ${menuOpen ? 'open' : ''}`}></div>
-  </div>
+          <div className="menuhumberger23" onClick={() => setMenuOpen(!menuOpen)}>
+            <div className={`box ${menuOpen ? 'open' : ''}`}></div>
+            <div className={`box ${menuOpen ? 'open' : ''}`}></div>
+            <div className={`box ${menuOpen ? 'open' : ''}`}></div>
+          </div>
 
-  <li><a href="/">Home</a></li>
-  <li><a href="/products">Products</a></li>
-  <li><a href="/about">About</a></li>
-  <li><a href="/contact">Contact</a></li>
-  <li><a href="/dashboard">Dashboard</a></li>
-</ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/products">Products</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/dashboard">Dashboard</a></li>
+          <li><a href="/adminuser">adminuser</a></li>
+
+        </ul>
 
       
 

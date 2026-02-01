@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ShowController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
@@ -31,4 +32,5 @@ Route::get('/products/create', [ProductController::class, 'create'])->name('prod
 
 // ذخیره محصول
 Route::post('/products/store', [ProductController::class, 'store'])->name('store');
+
 

@@ -13,6 +13,7 @@ import Login from './pages/Login';
 import BuyList from './pages/BuyList'
 import Dashboard from './pages/Dashboard'
 import FavoriteList from './pages/FavoriteList'
+import AdminPage from './pages/Admin'
 
 export default function App () {
   return (
@@ -32,6 +33,7 @@ export default function App () {
             <Route path='/login' element={<Login />}/>
             <Route path='buylist' element={<BuyList/>}/>
             <Route path='favoritelist' element={<FavoriteList/> }/>
+            <Route path='adminuser' element={<AdminPage/> }/>
 
           </Routes>
           </div>

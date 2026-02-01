@@ -1,33 +1,115 @@
-.continer{
-    border: 1px solid;
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    height: 100%;
-    justify-content: flex-start;
+
+/* =========================
+   Container
+========================= */
+.continer12 {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: flex-start;
+  display: flex;
+  flex-direction: row;
 }
 
-.menudashboard{
-    height: 100vh;
-    box-shadow: 2px 0 12px 2px rgba(0, 0, 0, 0.492);
-    width: 170px;
-    position: fixed;
-    
-    z-index: 999;
-    left: 0;
-    opacity: 100;
-    position: fixed;        /* روی کل صفحه */
-  top: 0px;
-            
-  width: 250px;           
-  height: 100vh;          /* کل ارتفاع viewport */
-  background: #fff;
-  box-shadow: 2px 0 12px rgba(0,0,0,0.2);
-  transition: left 0.3s ease;
+/* =========================
+   Sidebar / Dashboard Menu
+========================= */
+.menudashboard {
+  /* position: fixed; */
+   top: 0;
+  left: 0; 
+  z-index: 999;
+  width: 17%;
+  height: 100vh;
   
+  background: #ffffff;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.2);
+
   display: flex;
   flex-direction: column;
-  padding-top: 80px;
-  top: 0px;
   align-items: center;
+
+  padding-top: 80px; 
+  transition: left 0.3s ease;
+  z-index: 998; 
+  
 }
+
+/* =========================
+   Menu List
+========================= */
+.menudashboard ul {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  padding-top: 30px;
+  list-style: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px;
+}
+
+/* =========================
+   Menu Item
+========================= */
+.menudashboard li {
+  width: 100%;
+  margin-bottom: 12px;
+  
+}
+
+/* =========================
+   Buttons
+========================= */
+.menudashboard .a {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 5px 7px;
+  transition: 0.5s;
+  border: none;
+  
+}
+
+/* Hover */
+.menudashboard .a:hover {
+  background-color: #0ea5e9;
+  color: #ffffff;
+  
+}
+
+/* Active click */
+.menudashboard .a:active {
+  background-color: #0284c7;
+}
+
+/* Active page (state-based) */
+.menudashboard .a:active {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+
+/* //////////////////// */
+
+.right {
+  z-index: 100;
+  height: 100%;
+  height: 100vh;
+  width: 83%;
+  background: #ababab;
+  padding: 10px 10px;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  
+}
+
+
+
+
+
+
+/* /////1024//// */ 

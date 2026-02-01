@@ -1,0 +1,87 @@
+/* کل صفحه ادمین */
+.adminContainer {
+  padding: 30px;
+  background-color: #0f172a;
+  min-height: 100vh;
+  
+  font-family: Arial, sans-serif;
+  
+}
+
+/* تیترها */
+.adminContainer h1{
+  margin: 40px 0 15px;
+  font-size: 22px;
+  color: #f8fafc;
+  
+  padding-left: 12px;
+}
+
+/* جدول */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #020617;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* هدر جدول */
+thead {
+  background: linear-gradient(90deg, #0284c7, #0ea5e9);
+}
+
+thead th {
+  padding: 14px;
+  text-align: left;
+  font-size: 14px;
+  
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* بدنه جدول */
+tbody td {
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #e5e7eb;
+  border-bottom: 1px solid #1e293b;
+}
+
+/* hover روی ردیف */
+tbody tr:hover {
+  background-color: #1e293b;
+  transition: 0.2s ease-in-out;
+}
+
+/* آخرین ردیف خط نداشته باشه */
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ریسپانسیو برای موبایل */
+@media (max-width: 900px) {
+  table {
+    font-size: 12px;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody tr {
+    display: block;
+    margin-bottom: 15px;
+    background-color: #020617;
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  tbody td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border: none;
+  }
+}
