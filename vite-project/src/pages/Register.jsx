@@ -41,6 +41,7 @@ export default function Register() {
     <div className='asli'>
       <div className='continer' >
           <form  onSubmit={handleSubmit}>
+            
 
             <label htmlFor="name">Name</label>
               <input type="text" 

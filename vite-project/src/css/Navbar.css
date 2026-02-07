@@ -24,6 +24,11 @@
   gap: 70px;
   align-items: center;
   height: 80px;
+  
+}
+.left-navbar{
+  display: flex;
+  
 }
 
 /* لوگو */
@@ -31,6 +36,8 @@
   font-size: 28px;
   font-weight: bold;
   color: #ff5a1e;
+  display: flex;
+  
 }
 .logo span {
   font-size: 1rem;
@@ -181,7 +188,45 @@
    موبایل ریسپانسیو
 ================================= */
 
-@media (max-width: 870px) {
+@media (max-width:1045px) {
+    .logo span{
+      display: none;
+      
+    }
+    .navbar-top{
+      gap: 30px;
+    }
+    .navbar{
+      padding: 0px  30px;
+      
+    }
+    
+  .btn-box-first{
+  display: block;
+  }
+
+  .shop button:not(.btn-box button){
+    display: none;
+  }
+   .btn-box {
+    right: 10px;   /* فاصله از لبه موبایل */
+    top: 85px;     /* کمی پایین تر از آیکن */
+    min-width: 130px;
+  }
+  
+}
+
+@media (max-width:1260px) {
+  .navbar{
+    padding: 0px 4%;
+  }
+  .logo span {
+    display: none;
+  }
+
+}
+
+@media (max-width: 900px) {
   .nav-links {
   position: fixed;        /* روی کل صفحه */
   top: 0px;
@@ -198,10 +243,12 @@
   top: 0px;
   align-items: center;
   /* gap: 40px; */
+  z-index: 10000;
   }
 
   .nav-links.open {
     left: 0; /* بزرگتر از تعداد آیتم‌ها */
+    z-index: 999999;
   }
 
   .nav-links li {
@@ -246,6 +293,7 @@
   }
   .menuhumberger2 {
     display: flex;
+  z-index: 10002;
   }
   .menuhumberger23 {
     display: flex;
@@ -280,45 +328,134 @@
   .navbar-top {
     justify-content: space-between;
   }
-
-  /* لوگو در موبایل مخفی می‌شود */
-  .logo {
-    display: none;
-  }
-
-  
-}
-
-@media (max-width:1034px) {
-    .logo span{
-      display: none;
-      
-    }
-    .navbar-top{
-      gap: 30px;
-    }
-    .navbar{
-      padding: 0px  30px;
-      
-    }
-    
-  .btn-box-first{
-  display: block;
-  }
-
-  .shop button:not(.btn-box button){
-    display: none;
-  }
-   .btn-box {
-    right: 10px;   /* فاصله از لبه موبایل */
-    top: 85px;     /* کمی پایین تر از آیکن */
-    min-width: 130px;
-  }
-  
-}
-
-@media (max-width:1200px) {
   .navbar{
-    padding: 0px 4%;
+    justify-content: space-between;
   }
+ 
+  .navbar-top {
+    display: flex;
+    flex-direction: row-reverse;
+  }
+
+   .search {
+    position: fixed;
+    top: 0;
+    left: 0;
+    
+    
+    background: rgba(255, 255, 255, 0.97);
+   
+    
+    z-index: 10000;
+  }
+
+  .search input {
+    width: 100%;
+    font-size: 18px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+  }
+
+  .search-results {
+    position: relative; /* توی این حالت relative باشه */
+    width: 100%;
+    margin-top: 20px;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    box-shadow: none;
+    border-radius: 12px;
+  }
+
+  .search-results div {
+    padding: 15px;
+    gap: 15px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .search-results div:hover {
+    background-color: #ff5a1e;
+    color: #fff;
+  }
+  
+}
+
+.logo{
+  left: 0;
+}
+
+
+
+
+.search form {
+  background: inherit;
+  box-shadow: none;
+  
+}
+
+.search form input {
+  border: 1px solid;
+  padding: 7px 6px;
+  border-radius: 4px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 2px;
+}
+
+.search {
+  position: relative; /* برای absolute شدن نتایج */
+  display: flex;
+  align-items: center;
+}
+
+
+.search input {
+  width: 250px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+.search input:focus {
+  outline: none;
+  border-color: #ff5a1e;
+  box-shadow: 0 4px 12px rgba(255,90,30,0.3);
+}
+
+/* results dropdown */
+.search-results {
+  position: absolute;
+  top: 105%; /* کمی پایین‌تر از input */
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  max-height: 400px;
+  overflow-y: auto;
+  z-index: 999;
+}
+.search-results div {
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.search-results div:hover {
+  background-color: #ff5a1e;
+  color: #fff;
+}
+.search-results img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.search-results span {
+  text-decoration: none;
+  text-decoration-style: none;
+  color: black;
 }
