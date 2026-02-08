@@ -37,6 +37,7 @@ export default function Register() {
           alert('Error: ' + data.message);
         }
     }
+
   return (
     <div className='asli'>
       <div className='continer' >
@@ -70,6 +71,7 @@ export default function Register() {
             <button type='submit'>Register</button>
 
           </form>
+          <button><a href="/login">login</a></button>
       </div>
     </div>
   )

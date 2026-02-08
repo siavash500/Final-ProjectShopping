@@ -1,7 +1,10 @@
 // src/components/Navbar.jsx
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import png from "../css/img/images.png";
+import png from "../css/img/profie.png";
+import png1 from "../css/img/Home.png";
+import png2 from "../css/img/shopping-cart.png";
+
 import '../css/Navbar.css';
 
 export default function Navbar() {
@@ -12,11 +15,16 @@ export default function Navbar() {
   const [results, setResults] = useState([]);
   const [showOverlay, setShowOverlay] = useState(false);
 
+  const [windowWidth , setWindowWidth] = useState(window.innerWidth);
+
+  const [menuAdmin , setMenuAdmin] = useState(false);
+
   const navigate = useNavigate();
 
   const handleSignClick = () => navigate('/register');
   const handleLoginClick = () => navigate('/login');
-
+  const handleAdminClick = () => navigate('/adminuser');
+  const handleDashboardClick = () => navigate('/dashboard');
   function showHint(str) {
     setQuery(str);
 
@@ -40,21 +48,32 @@ export default function Navbar() {
       setShowOverlay(false);
     }
   }, [results]);
+  
+  //update windowresize
+
+  useEffect(()=> {
+    const handleWidth = () => setWindowWidth (window.innerWidth);
+
+    window.addEventListener('resize',handleWidth);
+    
+    return () => window.removeEventListener('resize',handleWidth);
+  },[])
 
   return (
-    <nav className="navbar">
+    <>
+      <nav className="navbar">
       <div className="left-navbar">
         <div className="navbar-top">
 
           <div className="logo">
-            <p>🛍️</p>
+            <p> 🛍️ <span>MyShop</span> </p>
           </div>
 
             {/* SEARCH */}
             <div className="search">
               <input
                 id="live_search"
-                placeholder="Search products..."
+                placeholder="Search in My Shop"
                 value={query}
                 onChange={(e) => showHint(e.target.value)}
                 
@@ -69,19 +88,49 @@ export default function Navbar() {
                       className="search-item"
                       onClick={() => setShowOverlay(false)}
                     >
-                      <img src={product.image} alt={product.name} />
+                      
                       <div>
                         <p>{product.name}</p>
-                        <span>${Number(product.price).toLocaleString()}</span>
+                        
                       </div>
                     </Link>
                   ))}
                 </div>
               )}
             </div>
+        </div>
 
-          {/* همبرگر */}
-          <div
+              
+          
+          {/* auth buttons */}
+      <div className="shop">
+        <div className="btn-box-first">
+          <img
+            src={png}
+            alt="menu"
+            className="img-btn"
+            onClick={() => setMenuSign(!menuSign)}
+          />
+        </div>
+
+        {menuSign && (
+          <div className="btn-box">
+            <button className="sign" onClick={handleSignClick}>Sign</button>
+            <button className="login" onClick={handleLoginClick}>Login</button>
+          </div>
+        )}
+
+        <button className="sign" onClick={handleSignClick}>Sign</button>
+        <button className="login" onClick={handleLoginClick}>Login</button>
+      </div>
+        
+      </div>
+
+      
+      
+      {/* //////////////////////PAGES//////////////////// */}
+      <div className='bottom-nav' >
+        <div
             className="menuhumberger2"
             onClick={() => setMenuOpen(!menuOpen)}
           >
@@ -105,30 +154,29 @@ export default function Navbar() {
             <li><a href="/dashboard">Dashboard</a></li>
             <li><a href="/adminuser">adminuser</a></li>
           </ul>
-        </div>
       </div>
-
-      {/* auth buttons */}
-      <div className="shop">
-        <div className="btn-box-first">
-          <img
-            src={png}
-            alt="menu"
-            className="img-btn"
-            onClick={() => setMenuSign(!menuSign)}
-          />
-        </div>
-
-        {menuSign && (
-          <div className="btn-box">
-            <button className="sign" onClick={handleSignClick}>Sign</button>
-            <button className="login" onClick={handleLoginClick}>Login</button>
+      
+    </nav>
+       
+       {windowWidth <= 860 && (
+        <div className='mobile-nav' >
+           <ul>
+            <li><a href="/"><img src={png1} alt="Home" /></a></li>
+            <li><a href="/products"><img src={png2} alt="" /></a></li>
+            <li><a href="/register"><img src={png} alt="" /></a></li>
+            <li><button onClick={() => setMenuAdmin(!menuAdmin)} >Admin</button></li>
+          </ul>
+      </div>
+       )}
+        <div className="shop1">
+        {menuAdmin && (
+          <div className="btn-box2">
+            <button className="sign1" onClick={handleAdminClick
+            }>Admin</button>
+            <button className="login1" onClick={handleDashboardClick}>Dashboard</button>
           </div>
         )}
-
-        <button className="sign" onClick={handleSignClick}>Sign</button>
-        <button className="login" onClick={handleLoginClick}>Login</button>
       </div>
-    </nav>
+    </>
   );
 }

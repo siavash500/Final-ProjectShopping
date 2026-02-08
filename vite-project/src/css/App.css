@@ -12,3 +12,9 @@
     font-weight: 800;
     background: #fcf8f867;
 }
+body, .main-content {
+  padding-bottom: 60px; /* همان ارتفاع nav */
+}
+.main-content {
+  padding-bottom: 60px; /* فضای کافی برای nav */
+}

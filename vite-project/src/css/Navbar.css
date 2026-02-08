@@ -4,32 +4,50 @@
 .navbar {
   width: 100%;
   max-width: 100vw;
-  padding: 0px 120px;
+  padding: 0px 30px;
   box-sizing: border-box;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   display: flex;
-  flex-direction: row;
-  align-items: center;
+  flex-direction: column;
+  
   background: #fff;
   color: #000;
   box-shadow: 0 4px 12px rgba(0,0,0,0.08);
   position: relative;
   z-index: 1000;
+  justify-content: space-between;
+
 }
 
 /* بالای navbar: لوگو + همبرگر */
 .navbar-top {
   width: 100%;
-  display: flex;
-  gap: 70px;
   align-items: center;
-  height: 80px;
+  height: 50px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
   
 }
+
+.bottom-nav{
+width: 100%;
+  align-items: center;
+  height: 60px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  
+}
+
 .left-navbar{
   display: flex;
-  
+  justify-content: space-between;
+  margin-top: 10px;
 }
+
 
 /* لوگو */
 .logo {
@@ -51,25 +69,28 @@
 .nav-links {
   display: flex;
   flex-direction: row; /* مطمئن می‌شیم همیشه افقیه */
-  gap: 25px;
+  
   list-style: none;
   margin: 0;
   padding: 0;
   align-self: center;
-  margin-top: 10px;
+  margin-top: 22px;
+  
 }
 
 .nav-links li a {
   text-decoration: none;
   color: #000;
-  padding: 8px 12px;
-  border-radius: 6px;
-  transition: background 0.2s ease;
-}
+  padding: 8px 5px;
+  margin-right: 45px;
+  
+  transition: 0.5s;
+} 
 
 .nav-links li a:hover {
-  background: #ff5a1e;
-  color: #fff;
+  
+  border-bottom:3px solid #ff5a1e;
+  
 }
 /* ===============================
    دکمه‌های ثبت نام / ورود
@@ -79,6 +100,7 @@
   gap: 15px;
   margin-top: 10px;
 }
+
 
 .shop button {
   padding: 10px 18px;
@@ -179,8 +201,8 @@
 }
 
 .img-btn {
-  width: 50px;
-  height: 50px;
+  width: 40px;
+  height: 40px;
   cursor: pointer;
 }
 
@@ -213,6 +235,7 @@
     top: 85px;     /* کمی پایین تر از آیکن */
     min-width: 130px;
   }
+
   
 }
 
@@ -226,158 +249,48 @@
 
 }
 
-@media (max-width: 900px) {
-  .nav-links {
-  position: fixed;        /* روی کل صفحه */
-  top: 0px;
-  left: -100%;           
-  width: 250px;           
-  height: 100vh;          /* کل ارتفاع viewport */
-  background: #fff;
-  box-shadow: 2px 0 12px rgba(0,0,0,0.2);
-  transition: left 0.3s ease;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  padding-top: 80px;
-  top: 0px;
-  align-items: center;
-  /* gap: 40px; */
-  z-index: 10000;
+@media (max-width: 860px) {
+ 
+  .navbar-top{
+    height: 60px;
+    padding-bottom: 10px;
+    justify-content: center;
   }
-
-  .nav-links.open {
-    left: 0; /* بزرگتر از تعداد آیتم‌ها */
-    z-index: 999999;
-  }
-
-  .nav-links li {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 0 20px;
-    width: 100%;
-    
-  }
-    .nav-links li a{
-    /* list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 20px; */
-    padding: 10px 0px; 
-    /* width: 100%; */
-      padding-left: 10px ;
-      
-  }
-
-  .nav-links li a:hover{
-    /* list-style: none;
-  display: flex;
-  flex-direction: column; */
-  
-      padding: 10px 0px;
-      padding-left: 10px ;
-      
-
-
-  }
-
-  .navbar-top {
-    justify-content: space-between;
-  }
-
-
-  .logo {
+  .bottom-nav{
     display: none;
   }
-  .menuhumberger2 {
-    display: flex;
-  z-index: 10002;
+  .shop{
+    display: none;
   }
-  .menuhumberger23 {
+  .search  input {
+    max-width: 87%;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .navbar-top{
     display: flex;
+    justify-content:none;
+    gap: 0px;
+    padding-left: 10px;
+  }
+  .search  input {
+    max-width: 80%;
+  }
+}
+@media (max-width:570px) {
+  .navbar-top{
     flex-direction: column;
-    justify-content: space-between;
-    width: 30px;
-    height: 24px;
-    cursor: pointer;
-    z-index: 10001;
-    margin-left:80% ;
+    height: 100px;
   }
-
-  .menuhumberger23 .box {
-    height: 4px;
-    background: orangered;
-    border-radius: 3px;
-    transition: all 0.3s ease;
-  }
-
-  /* انیمیشن باز/بسته شدن همبرگر */
-  .menuhumberger23 .box.open:nth-child(1) {
-    transform: rotate(45deg) translate(5px, 5px);
-  }
-  .menuhumberger23 .box.open:nth-child(2) {
-    opacity: 0;
-  }
-  .menuhumberger23 .box.open:nth-child(3) {
-    transform: rotate(-45deg) translate(5px, -5px);
-  }
-
-  /* navbar-top برای موبایل */
-  .navbar-top {
-    justify-content: space-between;
-  }
-  .navbar{
-    justify-content: space-between;
-  }
- 
-  .navbar-top {
+  .search  input {
+    max-width: 90%;
     display: flex;
-    flex-direction: row-reverse;
-  }
-
-   .search {
-    position: fixed;
-    top: 0;
-    left: 0;
+    justify-self: center;
+    align-self: center;
     
-    
-    background: rgba(255, 255, 255, 0.97);
-   
-    
-    z-index: 10000;
   }
-
-  .search input {
-    width: 100%;
-    font-size: 18px;
-    padding: 12px 16px;
-    border-radius: 12px;
-    border: 1px solid #ddd;
-  }
-
-  .search-results {
-    position: relative; /* توی این حالت relative باشه */
-    width: 100%;
-    margin-top: 20px;
-    max-height: calc(100vh - 200px);
-    overflow-y: auto;
-    box-shadow: none;
-    border-radius: 12px;
-  }
-
-  .search-results div {
-    padding: 15px;
-    gap: 15px;
-    border-bottom: 1px solid #eee;
-  }
-
-  .search-results div:hover {
-    background-color: #ff5a1e;
-    color: #fff;
-  }
-  
 }
 
 .logo{
@@ -405,13 +318,15 @@
   position: relative; /* برای absolute شدن نتایج */
   display: flex;
   align-items: center;
+  margin-left: 25px;
+  margin-top: 9px;
 }
 
 
 .search input {
-  width: 250px;
+  width: 500px;
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: 4px;
   border: 1px solid #ddd;
   font-size: 16px;
   transition: all 0.2s ease;
@@ -458,4 +373,141 @@
   text-decoration: none;
   text-decoration-style: none;
   color: black;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ////////////// */
+
+
+.mobile-nav {
+  position: fixed;    /* ثابت روی صفحه */
+  bottom: 0;          /* چسبیده به پایین */
+  left: 0;            /* از سمت چپ شروع */
+  width: 100%;        /* کل عرض صفحه */
+  height: 55px;       /* ارتفاع دلخواه */
+  background: white;
+  box-shadow: 0 -20px 12px 1px rgba(0,0,0,0.08);
+  z-index: 10000;     /* بالاتر از بقیه محتوا */
+  display: flex;      /* برای آیتم‌های داخلش */
+  justify-content: space-evenly; /* فاصله مساوی بین آیتم‌ها */
+  align-items: center; /* وسط چین کردن عمودی */
+  
+}
+.mobile-nav ul  {
+   display: flex;
+  list-style: none;
+  justify-content: space-around;
+  width: 100%;   /* مهم */
+  padding: 0 15px; /* فاصله از لبه nav */
+  margin: 0;
+  align-items: center;
+}
+
+.mobile-nav ul li a img {
+  width: 45px;
+  height: 45px;
+}
+
+
+/* ///////////adminpage */
+.btn-box2 {
+  position: absolute; /* روی آیکن نمایش داده می‌شود */
+  bottom: 60px;        /* کمی پایین‌تر از آیکن */
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 15px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid #ddd;
+  min-width: 150px;
+  transition: all 0.3s ease;
+  z-index: 9999;
+  
+}
+
+.shop1 button {
+  padding: 8px 8px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: all 0.25s ease;
+  
+}
+
+.shop .sign1 {
+  background: linear-gradient(135deg, #ff6f61, #ff3a2d);
+}
+.shop .sign1:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+
+.shop .login1 {
+  background: linear-gradient(135deg, #7a7a7a, #5d5d5d);
+}
+.shop .login1:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+
+
+
+/* دکمه‌های داخل btn-box */
+.btn-box2 button {
+  padding: 10px 0;
+  width: 100%;
+  background: linear-gradient(135deg, #ff6f61, #ff3a2d);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-box2 button.login {
+  background: linear-gradient(135deg, #7a7a7a, #5d5d5d);
+}
+
+.btn-box2 button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+
+/* //////////moblienav button///// */
+
+.mobile-nav li button {
+  padding: 3px 4px;
+  cursor: pointer;
+  font-size: 19px;
+  background: white;
+  border: none;
+  transition: 0.5s;
+
+}
+
+
+
+.mobile-nav li button:hover {
+  border-bottom: 1px solid black;
+
 }
