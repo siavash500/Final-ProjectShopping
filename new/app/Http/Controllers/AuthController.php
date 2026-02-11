@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth; // ✅ اضافه شد
 
 class AuthController extends Controller
 {
@@ -31,4 +32,20 @@ class AuthController extends Controller
             'user' => $user
         ], 201);
     }
+
+        public function login(Request $request) {
+            $credentials = $request->only('email', 'password');
+
+            if (!Auth::attempt($credentials)) {
+                return response()->json(['message' => 'Invalid credentials'], 401);
+            }
+
+            $request->session()->regenerate(); // امنیت session
+
+            return response()->json([
+                'message' => 'Logged in',
+                'user' => Auth::user()
+            ]);
+        }
+
 }

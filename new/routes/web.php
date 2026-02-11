@@ -1,36 +1,34 @@
 <?php
 
-use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\ShowController;
-use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProductController;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
-
+// صفحه اصلی
 Route::get('/', function () {
     return view('welcome');
 });
 
-// به دلیل پروژه هامون از api استفاده میکنم برای ارسا داده برای همین از 
-//resource هم استفاده میکنیم بجای get
+// گروه وب (برای سشن و CSRF ضروری است)
+Route::middleware('web')->group(function () {
 
-// Route::resource('products', ProductController::class);
-// Route::resource('categories', CategoryController::class);
+    // Sanctum CSRF Cookie
+    Route::get('/sanctum/csrf-cookie', function () {
+        return response()->json(['csrf' => 'ok']);
+    });
 
+    // Login
+    Route::post('/login', [AuthController::class, 'login']);
 
-// نمایش فرم آپلود محصول
+    // Logout
+    Route::post('/logout', [AuthController::class, 'logout']);
+
+    // گرفتن اطلاعات کاربر
+    Route::middleware('auth:sanctum')->get('/user', function () {
+        return auth()->user();
+    });
+});
+
+// فرم و ذخیره محصول (اگر لازم داری)
 Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
-
-// ذخیره محصول
 Route::post('/products/store', [ProductController::class, 'store'])->name('store');
-
-

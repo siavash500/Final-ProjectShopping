@@ -20,7 +20,7 @@ export default function Register() {
         });
     };
 
-    const handleSubmit = async () => {
+    const handleSubmit = async (e) => {
       e.preventDefault();
       const response = await fetch('http://localhost:8000/api/register', {
         method: 'POST',
@@ -41,7 +41,7 @@ export default function Register() {
   return (
     <div className='asli'>
       <div className='continer' >
-          <form  onSubmit={handleSubmit}>
+          <form method='post' onSubmit={handleSubmit}>
             
 
             <label htmlFor="name">Name</label>
@@ -71,7 +71,10 @@ export default function Register() {
             <button type='submit'>Register</button>
 
           </form>
-          <button><a href="/login">login</a></button>
+          <button type="button">
+            <a href="/login">login</a>
+          </button>
+
       </div>
     </div>
   )
